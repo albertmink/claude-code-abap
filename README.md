@@ -197,15 +197,33 @@ If the name is wrong, the mod says so instead of failing quietly:
 A server that is listed but not connected (signing in, disabled, failed) is
 shown in `/abap-status`; fix it in `/mcp`.
 
+### Install the mod
+
+The repository is its own plugin marketplace. At the prompt of a terminal session:
+
+```
+/plugin install abap --marketplace albertmink/claude-code-abap
+```
+
+Answer `y` to **Add marketplace?**, pick a scope (user scope loads it in every session), then set the
+options below. From a shell instead: `claude plugin install abap --marketplace albertmink/claude-code-abap`.
+In the desktop app: **+** next to the prompt box → **Plugins** → **Add marketplace** with
+`albertmink/claude-code-abap`, then **Add plugin**.
+
+The repository is private: the install works only for people who can read it on GitHub and whose machine
+already holds a git credential for github.com (an SSH key, or `gh auth login` then `gh auth setup-git`).
+The install never asks for one.
+
 ### Start the mod
 
-1. Clone the repository and start Claude Code with the mod:
+1. Start Claude Code with Grep and Glob in its tool set ([why](#why---allowedtools-grepglob)):
 
    ```sh
-   git clone https://github.com/albertmink/claude-code-abap.git
-   cd claude-code-abap
-   scripts/claude-abap        # = claude --plugin-dir . --allowedTools Grep,Glob
+   claude --allowedTools Grep,Glob
    ```
+
+   Working on the mod itself, run it from a clone instead: `scripts/claude-abap`
+   (`claude --plugin-dir . --allowedTools Grep,Glob`), see [Development](#development).
 
 2. Bind a destination with `/abap-destination <ID>` (its hint names the logged-on destinations; a system ID
    like `A4H` works too). How a session picks one when you don't: [SOUL.md](SOUL.md).
@@ -223,7 +241,9 @@ shown in `/abap-status`; fix it in `/mcp`.
 - **SNC library**: or export `SNC_LIB`; on macOS the Secure Login Client's
   `libsapcrypto.dylib` is used when neither is set.
 
-**Why `scripts/claude-abap`?** It exists only for `--allowedTools Grep,Glob`. On macOS and Linux,
+#### Why `--allowedTools Grep,Glob`?
+
+`scripts/claude-abap` exists only for this flag. On macOS and Linux,
 Claude Code leaves the built-in Grep and Glob out of the default tool set. Only that
 startup flag brings them back; a settings allow rule doesn't, and a mod can't: a
 mod's `tool.list` may not add a built-in's name. Without the flag everything except
@@ -349,6 +369,7 @@ Canonical URI. The replaced lines must have been shown (by a Read window or Grep
 ### Development
 
 ```sh
+git clone https://github.com/albertmink/claude-code-abap.git && cd claude-code-abap && npm ci
 npm run check                                   # typecheck, validate, unit tests, and plugin tests
 claude plugin validate .                        # manifest and mod static analysis
 claude plugin test                              # mod tests
@@ -379,7 +400,7 @@ npm run smoke -- --log /tmp/smoke      # keep each session's stream-json in that
 
 ### CI
 
-`.github/workflows/check.yml` runs on every PR and every push to main: `npm ci`, `npm run typecheck`, `node --test test/*.spec.ts`, `claude plugin validate .` and `claude plugin test`. Neither `claude plugin` command needs a login, so CI uses no secrets. CI installs the npm package `@anthropic-ai/claude-code` at a pinned version.
+`.github/workflows/check.yml` runs on every PR and every push to main, on Node.js 22.18 (the floor) and 24: `npm ci`, `npm run typecheck`, `node --test test/*.spec.ts`, `claude plugin validate .` (the manifest, the hooks module and `.claude-plugin/marketplace.json`) and `claude plugin test`. Dependabot proposes action and npm updates monthly (`.github/dependabot.yml`). Neither `claude plugin` command needs a login, so CI uses no secrets. CI installs the npm package `@anthropic-ai/claude-code` at a pinned version.
 
 The mod types in `.claude-plugin/types/` are committed. Claude Code writes them only when a logged-in session loads the mod, so CI can't regenerate them. When Claude Code rewrites them after an update (the first line names the version), commit the new files and bump the pinned CLI version in the workflow to match.
 

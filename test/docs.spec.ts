@@ -61,3 +61,11 @@ test('every relative link in the docs resolves', () => {
     }
   }
 });
+
+test('the marketplace lists the plugin from the repository root, and README installs it by that name', () => {
+  const marketplace = JSON.parse(read('.claude-plugin/marketplace.json'));
+  const entry = marketplace.plugins.find((p: { name: string }) => p.name === plugin.name);
+  assert.ok(entry, `.claude-plugin/marketplace.json: list the plugin "${plugin.name}"`);
+  assert.equal(entry.source, './', '.claude-plugin/marketplace.json: the plugin is the repository root');
+  assert.ok(readme.includes(`/plugin install ${plugin.name} --marketplace albertmink/claude-code-abap`), 'README.md Install the mod: give the /plugin install line');
+});

@@ -5,17 +5,34 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # 22.18 is the floor package.json names (type stripping for the .ts sidecar); 24 the current LTS.
+        node: ['22.18', '24']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '>=22.18'
+          node-version: ${{ matrix.node }}
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -30,8 +47,9 @@ jobs:
       - name: Unit tests
         run: node --test test/*.spec.ts
 
-      - name: Validate plugin
+      - name: Validate plugin and marketplace
         run: claude plugin validate .
 
       - name: Mod tests
         run: claude plugin test
+

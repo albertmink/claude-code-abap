@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-abap",
+  "description": "ABAP development in Claude Code: the built-in file tools on remote ABAP objects through ADT",
+  "owner": {
+    "name": "claude-code-abap contributors"
+  },
+  "plugins": [
+    {
+      "name": "abap",
+      "source": "./",
+      "description": "Claude Code's built-in Read, Grep, Glob, Edit and LSP tools on remote ABAP objects, through ADT"
+    }
+  ]
+}
