@@ -1,0 +1,57 @@
+{
+  "name": "abap",
+  "displayName": "ABAP (remote)",
+  "version": "0.1.0",
+  "description": "Claude Code's built-in Read, Grep, Glob, Edit and LSP tools on remote ABAP objects (abap: paths), through the session's ADT MCP server and a private ADT language server",
+  "author": { "name": "claude-code-abap contributors" },
+  "license": "MIT",
+  "engines": { "claude-code": ">=2.1.339" },
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "destination": {
+      "type": "string",
+      "title": "ADT destination",
+      "description": "Destination or system ID (e.g. DEV_000_USER_EN, A4H). /abap-destination lists the logged-on ones and saves here."
+    },
+    "offeredDestinations": {
+      "type": "string",
+      "title": "Offered destinations",
+      "description": "Destination or system IDs offered when choosing one, comma-separated. Default: A4H, QAS, SBX, TST"
+    },
+    "adtServer": {
+      "type": "string",
+      "title": "ADT MCP server",
+      "description": "Your ADT MCP server's name as /mcp lists it (its key in .mcp.json). The mod calls no other server. Default: adt-dev",
+      "default": "adt-dev"
+    },
+    "transportNumber": {
+      "type": "string",
+      "title": "Transport request",
+      "description": "Optional transport request used for remote Edit saves"
+    },
+    "writeTransportable": {
+      "type": "boolean",
+      "title": "Write objects recorded in transports",
+      "description": "Let Write create objects that CTS records in a transport request, in the session's request. Off: Write creates only objects CTS does not record ($TMP and other local packages, packages or systems without recording)",
+      "default": false
+    },
+    "adtLsBinary": {
+      "type": "file",
+      "title": "ADT LS executable",
+      "description": "Optional. Default: discovered from the newest installed SAP ADT VS Code extension"
+    },
+    "sncLib": {
+      "type": "file",
+      "title": "SNC library",
+      "description": "Optional path to libsapcrypto for the ADT language server (sets SNC_LIB and SNC_LIB_64)"
+    }
+  },
+  "lspServers": {
+    "abap": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/sidecar/stub-lsp.ts"],
+      "extensionToLanguage": { ".abap": "abap" },
+      "diagnostics": false
+    }
+  }
+}

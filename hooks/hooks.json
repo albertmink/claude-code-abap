@@ -1,0 +1,4 @@
+{
+  "description": "abap: paths for Read, Grep, Glob, Edit and LSP",
+  "modules": ["./register.ts"]
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Claude Code with claude-code-abap. --allowedTools Grep,Glob brings the built-in Grep and Glob tools back on
+# macOS/Linux (a plugin can't); everything else is plain Claude Code. Extra arguments pass through.
+root=$(cd "$(dirname "$0")/.." && pwd)
+exec claude --plugin-dir "$root" --allowedTools Grep,Glob "$@"
