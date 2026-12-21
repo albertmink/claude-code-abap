@@ -116,8 +116,7 @@ It's sent with the first prompt and again only when something on it changes.
 
 The difference shows on the first call. Without the mod, the prompt has to name the
 system ("Use ADT destination A4H"), and even then the first call failed until Claude
-looked up the full destination ID. With the mod, Claude already knew where it was:
-3 calls · 22 s · 118k tokens, against 9 calls · 44 s · 340k tokens.[^measured]
+looked up the full destination ID. With the mod, Claude already knew where it was.
 
 **The margin notes** are the mod's own: Claude never reads them, it only runs into
 them. They note which lines Claude has been shown, from which version of the source,
