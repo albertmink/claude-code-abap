@@ -399,7 +399,7 @@ npm run smoke -- --log /tmp/smoke      # keep each session's stream-json in that
 
 ### CI
 
-`.github/workflows/check.yml` runs on every PR and every push to main, on Node.js 22.18 (the floor) and 24: `npm ci`, `npm run typecheck`, `node --test test/*.spec.ts`, `claude plugin validate .` (the manifest, the hooks module and `.claude-plugin/marketplace.json`) and `claude plugin test`. Dependabot proposes action and npm updates monthly (`.github/dependabot.yml`). Neither `claude plugin` command needs a login, so CI uses no secrets. CI installs the npm package `@anthropic-ai/claude-code` at a pinned version.
+`.github/workflows/check.yml` runs on every PR and every push to main, on Node.js 22.18 (the floor) and 24: `npm ci`, `npm run typecheck`, `node --test test/*.spec.ts`, `claude plugin validate .` (the manifest, the hooks module and `.claude-plugin/marketplace.json`) and `claude plugin test`. Actions are pinned to commit SHAs. Dependabot proposes action and npm updates monthly (`.github/dependabot.yml`) and security updates as soon as an alert is raised; `@types/node` stays at the Node.js floor. Neither `claude plugin` command needs a login, so CI uses no secrets. CI installs the npm package `@anthropic-ai/claude-code` at a pinned version.
 
 The mod types in `.claude-plugin/types/` are committed. Claude Code writes them only when a logged-in session loads the mod, so CI can't regenerate them. When Claude Code rewrites them after an update (the first line names the version), commit the new files and bump the pinned CLI version in the workflow to match.
 
