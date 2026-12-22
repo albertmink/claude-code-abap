@@ -1,0 +1,23 @@
+{
+  "name": "claude-code-abap",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Claude Code's built-in Read, Grep, Glob, Edit and LSP tools on remote ABAP objects, as a Claude Code mod",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test test/*.spec.ts",
+    "test:mod": "claude plugin test",
+    "smoke": "node scripts/smoke.ts",
+    "validate": "claude plugin validate .",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && claude plugin validate . && node --test test/*.spec.ts && claude plugin test"
+  },
+  "devDependencies": {
+    "@types/node": "~22.18",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "jsx": "react",
+    "jsxFactory": "h",
+    "jsxFragmentFactory": "Fragment",
+    "typeRoots": ["./node_modules/@types", "./.claude-plugin/types"],
+    "types": ["node", "claude-code", "claude-code-tools", "claude-code-mcp"]
+  },
+  "include": ["hooks", "src", "sidecar", "scripts", "test", "tests", "types"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Live smoke test of the mod; see scripts/smoke.ts.
+exec node "$(dirname "$0")/smoke.ts" "$@"
